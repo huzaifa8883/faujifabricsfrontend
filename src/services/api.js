@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "https://electroxbackend.work.gd/api",
+  baseURL: import.meta.env.VITE_API_URL || "/api",
   headers: { "Content-Type": "application/json" },
 });
 
@@ -53,7 +53,7 @@ export const uploadProductImage = (file) => {
 export const resolveImageUrl = (url) => {
   if (!url) return null;
   if (/^https?:\/\//i.test(url)) return url;
-  const base = (import.meta.env.VITE_API_URL || "https://electroxbackend.work.gd/api").replace(/\/api\/?$/, "");
+  const base = (import.meta.env.VITE_API_URL || "/api").replace(/\/api\/?$/, "");
   return `${base}${url.startsWith("/") ? "" : "/"}${url}`;
 };
 
