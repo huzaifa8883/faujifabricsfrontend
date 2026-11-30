@@ -28,7 +28,9 @@ export function Customers() {
       .catch((err) => setError(err.response?.data?.error || "Couldn't load customers. Check your connection and try again."))
       .finally(() => setLoading(false));
   };
-  useEffect(load, []);
+  useEffect(() => {
+  load();
+}, []);
 
   const openCreate = () => { setEditing(null); setForm(emptyCustomer); setFormError(""); setShowForm(true); };
   const openEdit = (c) => { setEditing(c); setForm({ name: c.name || "", phone: c.phone || "", city: c.city || "" }); setFormError(""); setShowForm(true); };
